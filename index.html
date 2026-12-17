@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Library">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--fg:#222;--mut:#6b675f;--line:#ddd8cd;--acc:#2f5d50}
+@media(prefers-color-scheme:dark){:root{--bg:#171715;--card:#22221f;--fg:#eee;--mut:#a5a196;--line:#3a3934;--acc:#7fbfa9}}
+*{box-sizing:border-box}
+body{margin:0;font:16px -apple-system,sans-serif;background:var(--bg);color:var(--fg);padding:env(safe-area-inset-top) 14px calc(30px + env(safe-area-inset-bottom))}
+main{max-width:600px;margin:auto}
+h1{font-size:24px}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+button{cursor:pointer}
+.p{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:8px;margin:8px 0}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+.book{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;cursor:pointer}
+.book img{width:42px;height:62px;object-fit:cover;border-radius:4px}
+small{color:var(--mut)}
+dialog{width:min(94vw,560px);max-height:88vh;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg)}
+#msg{font-weight:600;color:var(--acc)}
+</style></head><body><main>
+<h1>My Library <small id="count"></small></h1>
+<div class="row"><button class="p" id="scanBtn">Scan barcode</button><button id="addBtn">Add manually</button></div>
+<div class="row"><input id="isbnIn" inputmode="numeric" placeholder="Or type ISBN"><button id="isbnBtn" style="width:auto">Find</button></div>
+<div id="scanBox" hidden><div id="reader"></div><button id="stopBtn">Stop camera</button></div>
+<p id="msg" role="status"></p>
+<input id="q" type="search" placeholder="Search title, author, ISBN, shelf, borrower">
+<div class="row"><select id="filter"><option value="">All books</option><option>Unread</option><option>Reading</option><option>Read</option><option value="lent">Lent out</option></select></div>
+<div id="list"></div>
+<div class="row"><button id="expBtn">Back up (CSV)</button><button id="impBtn">Restore from CSV</button></div>
+<small id="last"></small>
+<input type="file" id="file" accept=".csv,text/csv" hidden>
+<dialog id="dlg"><form id="form" method="dialog">
+<strong id="warn"></strong>
+<label>Title<input name="title" required></label>
+<label>Author<input name="author"></label>
+<label>ISBN<input name="isbn" inputmode="numeric"></label>
+<label>Status<select name="status"><option>Unread</option><option>Reading</option><option>Read</option></select></label>
+<label>Shelf / location<input name="shelf"></label>
+<label>Lent to<input name="lent"></label>
+<label>Notes<textarea name="notes" rows="2"></textarea></label>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="p">Save</button></div>
+<button type="button" id="del">Delete book</button>
+</form></dialog>
+</main>
+<script src="scanner.js"></script>
+<script src="app.js"></script>
+</body></html>
