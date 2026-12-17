@@ -24,26 +24,45 @@ label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
 small{color:var(--mut)}
 dialog{width:min(94vw,560px);max-height:88vh;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg)}
 #msg{font-weight:600;color:var(--acc)}
+#views button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:700}
+h2{font-size:14px;color:var(--mut);margin:18px 0 4px}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end}
+.slot{display:flex;align-items:flex-end;justify-content:center;padding:14px 0 14px;position:relative;cursor:pointer}
+.slot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#b98a5a,#8a5f38 45%,#5e3d22);box-shadow:0 6px 8px #0005}
+.covers .slot{width:25%;height:148px}
+.front{width:84%;height:120px;position:relative;border-radius:2px 5px 5px 2px;overflow:hidden;box-shadow:3px 0 6px #0007;color:#fff8e8;font:600 11px Georgia,serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:5px;overflow-wrap:anywhere}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spine{border-radius:3px 3px 0 0;margin:0 1px;color:#fff8e8;font:600 12px Georgia,serif;writing-mode:vertical-rl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:8px 0;text-align:center;box-shadow:inset 4px 0 5px #fff2,inset -5px 0 6px #0006;border-top:3px solid #e0b15a}
+.shelf::after{content:"";flex:1;align-self:stretch;min-height:28px;background:linear-gradient(#b98a5a,#8a5f38 45%,#5e3d22) bottom/100% 14px no-repeat}
+#remind{color:#c9822b;font-weight:600}.wish{opacity:.5}
 </style></head><body><main>
 <h1>My Library <small id="count"></small></h1>
 <div class="row"><button class="p" id="scanBtn">Scan barcode</button><button id="addBtn">Add manually</button></div>
+<div class="row"><button id="bulkBtn">Bulk scan</button><input id="bulkShelf" list="shelves" placeholder="Shelf for bulk scan"></div>
+<datalist id="shelves"></datalist>
 <div class="row"><input id="isbnIn" inputmode="numeric" placeholder="Or type ISBN"><button id="isbnBtn" style="width:auto">Find</button></div>
+<div class="row"><button id="photoBtn">Scan from a photo</button></div>
+<input type="file" id="barFile" accept="image/*" hidden>
 <div id="scanBox" hidden><div id="reader"></div><button id="stopBtn">Stop camera</button></div>
 <p id="msg" role="status"></p>
 <input id="q" type="search" placeholder="Search title, author, ISBN, shelf, borrower">
-<div class="row"><select id="filter"><option value="">All books</option><option>Unread</option><option>Reading</option><option>Read</option><option value="lent">Lent out</option></select></div>
+<div class="row"><select id="filter"><option value="">All books</option><option>Unread</option><option>Reading</option><option>Read</option><option>Wishlist</option><option value="lent">Lent out</option></select></div>
+<div class="row" id="views"><button data-v="covers">Covers</button><button data-v="spines">Spines</button><button data-v="list">List</button></div>
+<p id="remind" hidden>10 or more new books are not backed up. Tap Back up (CSV).</p>
 <div id="list"></div>
 <div class="row"><button id="expBtn">Back up (CSV)</button><button id="impBtn">Restore from CSV</button></div>
 <small id="last"></small>
 <input type="file" id="file" accept=".csv,text/csv" hidden>
 <dialog id="dlg"><form id="form" method="dialog">
 <strong id="warn"></strong>
+<label>Cover photo<input type="file" id="coverFile" accept="image/*"></label>
 <label>Title<input name="title" required></label>
 <label>Author<input name="author"></label>
 <label>ISBN<input name="isbn" inputmode="numeric"></label>
-<label>Status<select name="status"><option>Unread</option><option>Reading</option><option>Read</option></select></label>
-<label>Shelf / location<input name="shelf"></label>
+<label>Status<select name="status"><option>Unread</option><option>Reading</option><option>Read</option><option>Wishlist</option></select></label>
+<label>Shelf / location<input name="shelf" list="shelves"></label>
 <label>Lent to<input name="lent"></label>
+<label>Lent on<input name="lentOn" type="date"></label>
 <label>Notes<textarea name="notes" rows="2"></textarea></label>
 <div class="row"><button type="button" id="cancel">Cancel</button><button class="p">Save</button></div>
 <button type="button" id="del">Delete book</button>
